@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: agentops-backend
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.0-flash
+      - key: MAX_TOKENS_PER_SESSION
+        value: "60000"
+      - key: MAX_SEARCH_ITERATIONS
+        value: "4"
+      - key: MAX_RESULTS_PER_SEARCH
+        value: "5"
+      - key: CORS_ORIGINS
+        value: "*"
